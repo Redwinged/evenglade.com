@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Shared channels · Evenglade TV</title>
+<meta name="description" content="Channels someone shared with you for Evenglade TV.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#8A9C80">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/icon-192.png" type="image/png" sizes="192x192">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Shared channels · Evenglade TV">
+<meta property="og:description" content="Channels someone shared with you for Evenglade TV.">
+<meta property="og:site_name" content="Evenglade">
+<meta property="og:locale" content="en_US">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Google+Sans+Flex:wght@300..700&family=Google+Sans+Code:wght@400..700&display=swap">
+<link rel="stylesheet" href="/style.css">
+<style>
+  .doc ul.channels { list-style: none; padding: 0; margin: 4px 0 0; display: grid; gap: 10px; }
+  .channels li { background: var(--panel); border: 1px solid var(--rule); border-radius: 14px; padding: 14px 18px; display: grid; gap: 4px; min-width: 0; }
+  .channels .head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 12px; }
+  .channels .num { font: 700 20px var(--font-mono); }
+  .channels .letters { font: 600 14px var(--font-mono); letter-spacing: 0.08em; }
+  .channels .name { font-weight: 500; overflow-wrap: anywhere; }
+  .channels .shows { color: var(--soft); font-size: 15px; overflow-wrap: anywhere; }
+  .copy { font: 500 16px var(--font-body); color: var(--page); background: var(--ink); border: 0; border-radius: 999px; padding: 11px 20px; cursor: pointer; justify-self: start; }
+  .copy:hover { opacity: 0.9; }
+</style>
+</head>
+<body>
+
+<header class="doc-head">
+  <div class="wrap">
+    <a class="mono" href="/">Evenglade <span aria-hidden="true">//</span> A calmer phone</a>
+    <h1>Shared channels</h1>
+    <p>For Evenglade TV</p>
+  </div>
+</header>
+
+<main class="doc">
+  <div class="wrap">
+    <div class="prose">
+      <p id="said">Someone shared channels with you for Evenglade TV.</p>
+      <ul class="channels" id="channels" hidden></ul>
+
+      <h2>Adding them</h2>
+      <p>On an Android phone with Evenglade TV, opening this link opens the app, where you choose which channels to add.</p>
+      <p>If it opened here instead, copy the link and paste it in Evenglade TV, under <b>Edit your channels</b>, then <b>Add a channel</b>.</p>
+      <button class="copy" id="copy" type="button">Copy the link</button>
+      <p class="soft">Evenglade TV is still being made, and isn't in the Play Store yet.</p>
+
+      <h2>Where the channels are</h2>
+      <p>The channels travel in the link itself, after the #. Browsers never send that part to a website, so this page reads them here on your device, and evenglade.com never sees them.</p>
+    </div>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>Evenglade, by <a href="https://redwinged.com">Redwinged Studio</a></span>
+    <nav aria-label="Footer">
+      <a href="/">Home</a>
+      <a href="/guides">Guides</a>
+      <a href="/releases">Releases</a>
+      <a href="mailto:hello@evenglade.com">hello@evenglade.com</a>
+    </nav>
+  </div>
+</footer>
+
+<script>
+// The channels are after the #: the format's version ("1"), then JSON, raw-deflated, in URL-safe
+// Base64 (ShareLink in Evenglade TV). Read here and shown as text, never as links.
+(async () => {
+  const said = document.getElementById("said");
+  const list = document.getElementById("channels");
+  const hash = location.hash.slice(1);
+  if (!hash) return;
+  try {
+    if (hash[0] !== "1") throw new Error("newer");
+    const b64 = hash.slice(1).replace(/-/g, "+").replace(/_/g, "/");
+    const bytes = Uint8Array.from(atob(b64 + "===".slice((b64.length + 3) % 4)), c => c.charCodeAt(0));
+    const stream = new Blob([bytes]).stream().pipeThrough(new DecompressionStream("deflate-raw"));
+    const data = JSON.parse(await new Response(stream).text());
+    const channels = (data.channels || []).filter(ch => Array.isArray(ch.shows) && ch.shows.length);
+    if (!channels.length) throw new Error("empty");
+    for (const ch of channels) {
+      const li = document.createElement("li");
+      const head = document.createElement("div");
+      head.className = "head";
+      for (const [cls, text] of [["num", ch.number], ["letters", ch.letters], ["name", ch.name]]) {
+        if (text === undefined || text === null || text === "") continue;
+        const span = document.createElement("span");
+        span.className = cls;
+        span.textContent = String(text);
+        head.append(span);
+      }
+      const shows = document.createElement("div");
+      shows.className = "shows";
+      shows.textContent = ch.shows.map(s => s.name || String(s.show || "").replace(/^podcast:/, "")).join(", ");
+      li.append(head, shows);
+      list.append(li);
+    }
+    list.hidden = false;
+    said.textContent = channels.length === 1
+      ? "Someone shared a channel with you for Evenglade TV."
+      : "Someone shared " + channels.length + " channels with you for Evenglade TV.";
+  } catch (e) {
+    said.textContent = e.message === "newer"
+      ? "These channels are from a newer Evenglade TV, so this page can't show them. The app can, once it's up to date."
+      : "This link didn't come through whole, so its channels can't be shown. Ask for it again.";
+  }
+})();
+
+document.getElementById("copy").addEventListener("click", async (event) => {
+  const button = event.currentTarget;
+  try {
+    await navigator.clipboard.writeText(location.href);
+    button.textContent = "Copied";
+  } catch (e) {
+    button.textContent = "Copy it from the address bar";
+  }
+});
+</script>
+</body>
+</html>

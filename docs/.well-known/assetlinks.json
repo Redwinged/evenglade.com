@@ -1,0 +1,12 @@
+[
+  {
+    "relation": ["delegate_permission/common.handle_all_urls"],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "com.evenglade.tv",
+      "sha256_cert_fingerprints": [
+        "65:E9:72:5F:B5:51:C4:DD:20:95:5C:2E:20:96:B6:FF:E2:03:1D:C6:2B:59:3A:98:B8:B6:5C:3E:39:9F:62:61"
+      ]
+    }
+  }
+]
