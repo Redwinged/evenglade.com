@@ -73,20 +73,43 @@
 </footer>
 
 <script>
-// The channels are after the #: the format's version ("1"), then JSON, raw-deflated, in URL-safe
-// Base64 (ShareLink in Evenglade TV). Read here and shown as text, never as links.
+// The channels are after the #: the format's version ("1" or "2"), then JSON, raw-deflated, in
+// URL-safe Base64 (ShareLink in Evenglade TV). Read here and shown as text, never as links.
+// Version 2 sends a channel the set comes with by its id ("nature"), with only what differs, and
+// writes links short (yc:, yp:, a:, p:). DEFAULTS mirrors Evenglade TV's DefaultLineup: its
+// number, name, call letters, and its shows in a line. Keep the two the same.
 (async () => {
+  const DEFAULTS = {"art": [2, "The Joy of Painting", "ART", "Bob Ross and Nicholas Hankins"], "nature": [3, "Nature Shows", "NATR", "BBC Earth, Free Documentary, Deep Look, Journey to the Microcosmos, and PBS Eons"], "science": [4, "Science", "SCI", "PBS Space Time, Anton Petrov, 3Blue1Brown, and Periodic Videos"], "kids": [5, "Kids Shows", "KIDS", "Mister Rogers' Neighborhood, Wild Kratts, Curious George, Hey Duggee, and Pingu"], "classics": [6, "Classics", "CLSC", "Classic TV Rewind, Bewitched, The Carol Burnett Show, and Popeye"], "cooking": [7, "Cooking", "COOK", "America's Test Kitchen, Jacques Pépin, Milk Street, Julia Child, and Lidia Bastianich"], "travel": [8, "Travel", "TRVL", "Rick Steves' Europe, Abroad in Japan, and Rambalac's walks in Japan"], "live-music": [9, "Live Music", "LIVE", "Tiny Desk Concerts, KEXP, and Audiotree"], "home-garden": [10, "Home & Garden", "HOME", "Garden Answer, This Old House, and Huw Richards"], "game-shows": [11, "Game Shows", "GAME", "Match Game, Card Sharks, What's My Line, Game Show Network, and The Chase"], "mtg": [12, "Magic: The Gathering", "MTG", "Game Knights, Extra Turns, Budget Magic, Tolarian Community College, Rhystic Studies, and Spice8Rack"], "classic-sports": [13, "Classic Sports", "SPRT", "Classic baseball and basketball games, from MLB and the NBA"]};
+  const SHORT = [["yc:", "https://www.youtube.com/channel/"], ["yp:", "https://www.youtube.com/playlist?list="],
+    ["a:", "https://archive.org/details/"], ["p:", "podcast:https://"]];
+  const expand = (t) => { for (const [mark, start] of SHORT) if (t.startsWith(mark)) return start + t.slice(mark.length); return t; };
+  const showName = (s) => s.name || expand(String(s.show || "")).replace(/^podcast:/, "");
+  const joined = (names) => names.length < 3 ? names.join(" and ") : names.slice(0, -1).join(", ") + ", and " + names[names.length - 1];
   const said = document.getElementById("said");
   const list = document.getElementById("channels");
   const hash = location.hash.slice(1);
   if (!hash) return;
   try {
-    if (hash[0] !== "1") throw new Error("newer");
+    if (hash[0] !== "1" && hash[0] !== "2") throw new Error("newer");
     const b64 = hash.slice(1).replace(/-/g, "+").replace(/_/g, "/");
     const bytes = Uint8Array.from(atob(b64 + "===".slice((b64.length + 3) % 4)), c => c.charCodeAt(0));
     const stream = new Blob([bytes]).stream().pipeThrough(new DecompressionStream("deflate-raw"));
     const data = JSON.parse(await new Response(stream).text());
-    const channels = (data.channels || []).filter(ch => Array.isArray(ch.shows) && ch.shows.length);
+    // Each channel as the page shows it: number, call letters, name, and its shows in a line.
+    const channels = (data.channels || []).map(ch => {
+      if (ch.d) {
+        const d = DEFAULTS[ch.d];
+        if (!d) return null;
+        // Shows sent for a default are added ones (by name) or its own at set times (with airs only).
+        const extras = (ch.shows || []).filter(s => s.name || !s.airs);
+        const featured = (ch.shows || []).filter(s => s.airs).length;
+        let line = d[3] + (extras.length ? ", plus " + joined(extras.map(showName)) : "");
+        if (featured) line += ". \u2605 " + featured + (featured === 1 ? " show" : " shows") + " at set times";
+        return { number: ch.number ?? d[0], letters: ch.letters ?? d[2], name: ch.name ?? d[1], line };
+      }
+      if (!Array.isArray(ch.shows) || !ch.shows.length) return null;
+      return { number: ch.number, letters: ch.letters, name: ch.name, line: ch.shows.map(showName).join(", ") };
+    }).filter(Boolean);
     if (!channels.length) throw new Error("empty");
     for (const ch of channels) {
       const li = document.createElement("li");
@@ -101,7 +124,7 @@
       }
       const shows = document.createElement("div");
       shows.className = "shows";
-      shows.textContent = ch.shows.map(s => s.name || String(s.show || "").replace(/^podcast:/, "")).join(", ");
+      shows.textContent = ch.line;
       li.append(head, shows);
       list.append(li);
     }
