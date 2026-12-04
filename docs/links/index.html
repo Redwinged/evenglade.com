@@ -1,0 +1,327 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Evenglade Links | A web browser, without the browsing, for Android</title>
+<meta name="description" content="Evenglade Links is just a link viewer for Android. Tap a link, and that page opens, with no address bar, no search, and no history.">
+<!-- Kept out of search until Evenglade Links is in the Play Store. At launch, remove this line (and the one on links/privacy.html) and add both pages to the sitemap in build.py. -->
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#8A9C80">
+<link rel="icon" href="/links/icon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="canonical" href="https://evenglade.com/links/">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://evenglade.com/links/">
+<meta property="og:title" content="Evenglade Links: a web browser, without the browsing">
+<meta property="og:description" content="Open the pages you need, without wandering the web. A companion to Evenglade, the calm home screen for Android. Closed testing soon.">
+<meta property="og:site_name" content="Evenglade">
+<meta property="og:locale" content="en_US">
+<meta property="og:image" content="https://evenglade.com/links/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Evenglade Links' mark, a link inside Evenglade's ring, above “Evenglade Links: a web browser, without the browsing. Coming soon to Android.”">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Google+Sans+Flex:wght@300..700&family=Google+Sans+Code:wght@400..700&display=swap">
+<link rel="stylesheet" href="/style.css">
+<style>
+  /* Evenglade Links: the site's own sage hero and calm column, as the app uses Evenglade's colors. */
+
+  /* The name, beside the app's icon, above the tagline. */
+  .lockup { display: flex; align-items: center; gap: 16px; margin-top: 28px; }
+  .lockup img { width: 64px; height: 64px; flex: none; border-radius: 50%; box-shadow: 0 6px 18px -6px rgba(18, 22, 15, 0.5); }
+  .lockup span { font-size: clamp(22px, 2.6vw, 28px); font-weight: 500; line-height: 1.2; }
+  .hero .lockup + h1 { margin-top: 22px; }
+
+  /* A capture that isn't in place yet keeps its frame. */
+  .phone img, .phone video { background: #12160F; }
+  .phone video { display: block; width: 100%; height: 100%; object-fit: contain; }
+
+  /* How it fits with Evenglade, in a few short pieces, as on Evenglade TV's page. */
+  .points { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 28px 48px; margin-top: 56px; max-width: 920px; }
+  .points > div { display: grid; gap: 8px; align-content: start; }
+
+  /* The pause, filmed: a phone-shaped video with its words beside it. */
+  .film .note { color: var(--soft); font-size: 15px; }
+
+  /* What it never does: the site's sage band, with a link to the policy under the list. */
+  .keep .policy { margin-top: 28px; }
+  .keep a { color: inherit; }
+
+  .ready .address { margin-top: 4px; }
+  .ready .go { margin-top: 8px; }
+  .ready-head { display: flex; align-items: center; gap: 14px; }
+  .ready-head img { width: 48px; height: 48px; border-radius: 50%; flex: none; }
+
+  @media (max-width: 560px) {
+    .points { grid-template-columns: minmax(0, 1fr); gap: 22px; margin-top: 44px; }
+    .lockup img { width: 56px; height: 56px; }
+  }
+</style>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "MobileApplication",
+  "@id": "https://evenglade.com/links/#app",
+  "name": "Evenglade Links",
+  "description": "A web browser, without the browsing: just a link viewer for Android. Tap a link, and that page opens, with no address bar, no search, and no history.",
+  "url": "https://evenglade.com/links/",
+  "applicationCategory": "UtilitiesApplication",
+  "operatingSystem": "Android 10 or newer",
+  "image": "https://evenglade.com/links/og.png",
+  "screenshot": "https://evenglade.com/links/page.png",
+  "inLanguage": "en-US",
+  "publisher": { "@id": "https://redwinged.com/#org" },
+  "isPartOf": { "@id": "https://evenglade.com/#website" }
+}
+</script>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <!-- Evenglade Links' mark, from its launcher icon: Evenglade's ring, and a small link inside it. -->
+  <symbol id="links-mark" viewBox="20 20 68 68">
+    <circle cx="54" cy="54" r="32.4" fill="none" stroke="currentColor" stroke-opacity="0.3" stroke-width="1.1"/>
+    <circle cx="54" cy="54" r="27.5" fill="none" stroke="currentColor" stroke-width="2"/>
+    <path transform="rotate(-45 54 54) translate(54 54) scale(1.12) translate(-54 -54)" d="M51,48.5 h-5 a5.5,5.5 0 0,0 0,11 h5 M57,48.5 h5 a5.5,5.5 0 0,1 0,11 h-5 M49.5,54 h9" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  </symbol>
+</svg>
+
+<header class="hero">
+  <div class="wrap">
+    <div>
+      <p class="mono status">Evenglade Links <span>//</span> Coming soon</p>
+      <div class="lockup"><img src="icon.svg" width="72" height="72" alt=""><span>Evenglade Links</span></div>
+      <h1>A web browser, without the browsing.</h1>
+      <p class="tagline">Open the pages you need, without wandering the web.</p>
+      <p class="lede">Evenglade Links is just a link viewer for Android. Tap a link in an email or a message, and it opens that page. There's no address bar, no search, no tabs, and no history, so the page you need is all there is.</p>
+      <nav class="list" aria-label="On this page">
+        <a href="#what"><span class="num">01</span> <span class="slash">/</span> <span class="name">What it does</span></a>
+        <a href="#evenglade"><span class="num">02</span> <span class="slash">/</span> <span class="name">With Evenglade</span></a>
+        <a href="#never"><span class="num">03</span> <span class="slash">/</span> <span class="name">What it never does</span></a>
+        <a href="#ready"><span class="num">04</span> <span class="slash">/</span> <span class="name">When it's ready</span></a>
+      </nav>
+      <div class="rule" aria-hidden="true"><svg><use href="#links-mark"/></svg></div>
+      <p class="soon"><a class="cta" href="#ready">Ask to try it</a> <span>Closed testing starts soon. From the makers of <a href="/">Evenglade</a>.</span></p>
+    </div>
+    <div class="phone">
+      <img src="page.png" width="420" height="933" alt="A made-up school's page open in Evenglade Links: a bar at the top with the app's icon, the site's name, maplegrove.example, and a close button, then the school's news about a field trip to the glade. There's no address bar.">
+    </div>
+  </div>
+</header>
+
+<main>
+  <section id="what">
+    <div class="wrap">
+      <div class="prose">
+        <p class="mono soft">What it does</p>
+        <h2>The page behind the link, and nothing else.</h2>
+        <p>Some links matter: a school notice, a pharmacy refill, a form for the doctor's office. Evenglade Links opens the pages you need, so you can set your browser aside and still reach them, without the rest of the web pulling at you.</p>
+      </div>
+
+      <div class="tour">
+        <div class="stop">
+          <div class="phone">
+            <img src="email.png" width="420" height="933" loading="lazy" alt="An email from a made-up school, Maple Grove Elementary: Field trip Friday: read about the glade before we go, with a link, Field trip to the glade.">
+          </div>
+          <div class="text">
+            <h3>Tap a link, see the page</h3>
+            <p>Tap a link in an email, a message, or any app, and Evenglade Links opens that page. Link trackers, redirects, and sign-in steps pass through on the way, so you land where the link meant to take you.</p>
+            <p>The bar at the top shows only the site's name and a close button. You can move around the site you opened, and Back goes through the pages you visited, then closes.</p>
+          </div>
+        </div>
+
+        <div class="stop">
+          <div class="phone">
+            <img src="pause.png" width="420" height="933" loading="lazy" alt="Evenglade Links' own pause: A moment before chatterbox.example. This link goes to a different site than the one you opened. Take a breath, a countdown in a ring, and Stay here.">
+          </div>
+          <div class="text">
+            <h3>A moment before a different site</h3>
+            <p>A link to a different site starts a pause: "A moment before chatterbox.example," a made-up social site here. Take a breath, then open it or stay where you are. Open it, and that site joins your visit, so its links open freely too.</p>
+            <p>Email, phone, and app links go to the apps that open them, files you download go to your Downloads folder, and a form can still ask you to attach a file.</p>
+          </div>
+        </div>
+
+        <div class="stop">
+          <div class="phone">
+            <img src="welcome.png" width="420" height="933" loading="lazy" alt="Evenglade Links' welcome screen: A web browser, without the browsing. Evenglade Links is just a link viewer. Then a check mark: Links you tap open with Evenglade Links.">
+          </div>
+          <div class="text">
+            <h3>One step to set it up</h3>
+            <p>Open Evenglade Links and tap Open links with Evenglade Links. Android asks to make it your default browser, the app that opens the links you tap. That's all there is to set.</p>
+            <p>To open links somewhere else again, choose another app in Android's Default apps, any time.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="evenglade" class="film">
+    <div class="wrap">
+      <div class="prose">
+        <p class="mono soft">With Evenglade</p>
+        <h2>Made to sit beside your calm home screen.</h2>
+        <p>Evenglade Links is a companion to <a href="/">Evenglade</a>. It works on its own, and it fits right in when Evenglade is on your phone.</p>
+      </div>
+
+      <div class="tour">
+        <div class="stop">
+          <div class="phone">
+            <img src="your-sites.png" width="420" height="933" loading="lazy" alt="Your sites, in Evenglade's Settings, in its sage look: New sites start set aside. Add a site. Under Welcome, maplegrove.example, which opens with no pause. Under Set aside, chatterbox.example.">
+          </div>
+          <div class="text">
+            <h3>Your sites</h3>
+            <p>With Evenglade on your phone, you choose which sites open, the way you choose your apps. Your sites, in Evenglade's Settings, keeps the sites you've welcomed, which open with no pause, and the ones you've set aside.</p>
+            <p>New sites start out set aside, so installing Evenglade Links opens nothing on its own. Welcoming a site, like your school's, takes your key. Setting one aside never does.</p>
+          </div>
+        </div>
+
+        <div class="stop">
+          <div class="phone">
+            <img src="site-aside.png" width="420" height="933" loading="lazy" alt="Evenglade's cover over a set-aside site: chatterbox.example is set aside. It's set aside, to keep your attention your own. It's here whenever you choose to bring it back. Go back, and Bring it back.">
+          </div>
+          <div class="text">
+            <h3>A set-aside site waits</h3>
+            <p>A link to a set-aside site shows Evenglade's cover: "chatterbox.example is set aside." Go back, and you're on the page you were reading. Bring it back, for a while or for good, with your key, or save it for later.</p>
+            <p>To set a site aside from Evenglade Links itself, press and hold its name at the top of the page.</p>
+          </div>
+        </div>
+
+        <div class="stop">
+          <div class="phone">
+            <img src="evenglade-pause.png" width="420" height="933" loading="lazy" alt="Evenglade's pause before a site, in Evenglade's sage look: A moment before chatterbox.example. This link goes to a different site than the one you opened. A countdown in a ring, Take a breath, and Don't open.">
+          </div>
+          <div class="text">
+            <h3>Or a pause, if new sites open</h3>
+            <p>If you'd rather new sites open, choose Open in Your sites. Then a link to a different site starts Evenglade's pause: the same pause you know from your apps, in the look you chose. Always welcome, with your key, lets a site open with no pause from then on.</p>
+            <p>Evenglade Links tells Evenglade only a site's name, like school.org. Evenglade keeps the sites you choose, on your phone, and nothing else.</p>
+          </div>
+        </div>
+
+        <div class="stop">
+          <div class="phone">
+            <video controls playsinline muted preload="metadata" width="720" height="1600" poster="page.png" aria-label="From an email to the pause: tapping the field trip link in an email from a made-up school, the school's page opening in Evenglade Links, then tapping Follow us on Chatterbox Social and the pause before chatterbox.example counting down." aria-describedby="film-note">
+              <source src="pause.mp4" type="video/mp4">
+              <a href="pause.mp4">Watch the video (MP4, 15 seconds)</a>
+            </video>
+          </div>
+          <div class="text">
+            <h3>On its own, the same calm</h3>
+            <p>Without Evenglade, any link you tap opens, and the pause gives you a breath between the page you came for and somewhere new. Choose Stay here, and you're back on the page you were reading.</p>
+            <p class="note" id="film-note">15 seconds, with no sound, recorded from the app on a test phone, with Evenglade Links' own pause. The school, its email, its site, and Chatterbox Social are made up.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="points">
+        <div>
+          <h3>A place, when it's installed</h3>
+          <p>When you install Evenglade Links, Evenglade puts it in Everything else, a tap away whenever you'd like to make it the app that opens your links. With new sites set aside, it opens nothing until you choose.</p>
+        </div>
+        <div>
+          <h3>Gmail's in-app browser</h3>
+          <p>Gmail and other apps open links in an in-app browser that your default browser provides. Evenglade Links provides one, so those links open in Evenglade Links too, even with Chrome set aside.</p>
+        </div>
+        <div>
+          <h3>Why it's a separate app</h3>
+          <p>Evenglade never uses the internet, and says so. Evenglade Links has internet access so Evenglade never needs it.</p>
+        </div>
+        <div>
+          <h3>On its own, too</h3>
+          <p>Without Evenglade, Evenglade Links opens any link you tap, with a pause of its own before a different site.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="keep" id="never">
+    <div class="wrap">
+      <div class="prose">
+        <p class="mono">What it never does</p>
+        <h2>The web, without the pull.</h2>
+        <p class="soft">Evenglade Links opens what you came for, and leaves the rest of the web where it is.</p>
+      </div>
+      <ul>
+        <li><span class="slash">/</span><span>No address bar, no search, and no tabs</span></li>
+        <li><span class="slash">/</span><span>No history: it keeps no list of the pages you've opened</span></li>
+        <li><span class="slash">/</span><span>No account, no analytics, no ads, and no crash reporting</span></li>
+        <li><span class="slash">/</span><span>Nothing sent to Redwinged</span></li>
+        <li><span class="slash">/</span><span>Pages can't use your camera, microphone, or location, or reach your files</span></li>
+        <li><span class="slash">/</span><span>Never loads a page before you tap its link</span></li>
+      </ul>
+      <p class="policy">What it keeps, the web's own cookies and cache, stays on your phone, so sign-ins last. The details are in <a href="privacy">Evenglade Links' privacy policy</a>.</p>
+    </div>
+  </section>
+
+  <section id="ready" class="ready">
+    <div class="wrap">
+      <div class="prose">
+        <p class="mono soft">When it's ready</p>
+        <div class="ready-head"><img src="icon.svg" width="72" height="72" alt=""><h2>Closed testing, soon.</h2></div>
+        <p>Evenglade Links is almost ready for its first testers, in a closed test on Google Play. If you'd like to try it, write from the Google account on your Android phone, or tell us which one it is, and we'll add you when testing opens. We'll use your address for nothing else.</p>
+        <p class="go"><a class="cta" href="mailto:hello@evenglade.com?subject=Evenglade%20Links&amp;body=I%27d%20like%20to%20try%20Evenglade%20Links%20when%20testing%20opens.">Email us to try it</a></p>
+        <p class="soft">Or write from any email app:</p>
+        <div class="address">
+          <a id="email" href="mailto:hello@evenglade.com?subject=Evenglade%20Links">hello@evenglade.com</a>
+          <button type="button" data-copy="email">Copy address</button>
+        </div>
+        <p class="soft">Meanwhile, <a href="/#early">Evenglade</a>, our calm home screen for Android, is in testing now, and you're welcome to join.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="questions">
+    <div class="wrap">
+      <div class="prose">
+        <p class="mono soft">Questions</p>
+        <h2>A few things people ask.</h2>
+      </div>
+      <dl class="faq">
+        <div><dt>Is it a web browser?</dt><dd>Android counts it as one, since it opens the links you tap. But there's nowhere to type an address and nothing to search, so it only ever opens the pages behind links.</dd></div>
+        <div><dt>Can I still sign in to sites?</dt><dd>Yes. Cookies stay on your phone, so a sign-in for a school, a doctor's office, or a pharmacy lasts as it would in any browser.</dd></div>
+        <div><dt>Do I need Evenglade?</dt><dd>No, it works on its own, opening any link you tap. With <a href="/">Evenglade</a> on your phone, you choose which sites open, in Your sites.</dd></div>
+        <div><dt>Which phones will it work on?</dt><dd>Android 10 or newer. There's no iPhone version.</dd></div>
+      </dl>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>Evenglade Links, by <a href="https://redwinged.com">Redwinged Studio</a></span>
+    <nav aria-label="Footer">
+      <a href="/">Evenglade</a>
+      <a href="/links/privacy">Privacy</a>
+      <a href="mailto:hello@evenglade.com">hello@evenglade.com</a>
+    </nav>
+  </div>
+</footer>
+
+<script>
+  // Copy address, as on the home page.
+  document.querySelectorAll('button[data-copy]').forEach(function (button) {
+    button.addEventListener('click', function () {
+      var target = document.getElementById(button.dataset.copy);
+      var label = button.textContent;
+      var done = function (text) { button.textContent = text; setTimeout(function () { button.textContent = label; }, 1600); };
+      var select = function () {
+        var range = document.createRange();
+        range.selectNodeContents(target);
+        var selection = window.getSelection();
+        selection.removeAllRanges();
+        selection.addRange(range);
+        done('Selected');
+      };
+      try {
+        navigator.clipboard.writeText(target.textContent).then(function () { done('Copied'); }, select);
+      } catch (e) {
+        select();
+      }
+    });
+  });
+</script>
+</body>
+</html>
