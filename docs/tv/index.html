@@ -136,7 +136,7 @@
   .points { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 28px 48px; margin-top: 40px; max-width: 920px; }
   .points > div { display: grid; gap: 8px; align-content: start; }
 
-  /* The 12 channels the set comes with, as the first run lists them. */
+  /* The 13 channels the set comes with, as the first run lists them. */
   .dial { margin-top: 8px; border-top: 1px solid var(--rule); padding-top: 12px; }
   .dial summary { cursor: pointer; font-weight: 600; width: fit-content; }
   .dial[open] summary { margin-bottom: 14px; }
@@ -385,14 +385,14 @@
         </div>
         <div>
           <h3>Share a channel with a link</h3>
-          <p>Send one channel, or your whole lineup. The other person chooses which to add. The channels travel in the link itself, so evenglade.com never sees them.</p>
+          <p>Send one channel, or all your channels. The other person chooses which to add. The channels travel in the link itself, so evenglade.com never sees them.</p>
         </div>
       </div>
 
       <div class="prose" style="margin-top: 40px">
-        <p>To start, you choose from 12 channels the set comes with, from painting and nature to cooking and live music, and you can add your own any time.</p>
+        <p>To start, you choose from 13 channels the set comes with, from painting and nature to cooking and live music, and you can add your own any time.</p>
         <details class="dial">
-          <summary>The 12 channels</summary>
+          <summary>The 13 channels</summary>
           <ul>
             <li><div class="head"><span class="num">2</span><span class="letters">ART</span><span class="name">The Joy of Painting</span></div><div class="shows">Bob Ross and Nicholas Hankins</div></li>
             <li><div class="head"><span class="num">3</span><span class="letters">NATR</span><span class="name">Nature Shows</span></div><div class="shows">BBC Earth, Free Documentary, Deep Look, Journey to the Microcosmos, and PBS Eons</div></li>
@@ -403,11 +403,12 @@
             <li><div class="head"><span class="num">8</span><span class="letters">TRVL</span><span class="name">Travel</span></div><div class="shows">Rick Steves' Europe, Abroad in Japan, and Rambalac's walks in Japan</div></li>
             <li><div class="head"><span class="num">9</span><span class="letters">LIVE</span><span class="name">Live Music</span></div><div class="shows">Tiny Desk Concerts, KEXP, and Audiotree</div></li>
             <li><div class="head"><span class="num">10</span><span class="letters">HOME</span><span class="name">Home &amp; Garden</span></div><div class="shows">Garden Answer, This Old House, and Huw Richards</div></li>
-            <li><div class="head"><span class="num">11</span><span class="letters">GAME</span><span class="name">Game Shows</span></div><div class="shows">Match Game, Card Sharks, What's My Line, Game Show Network, and The Chase</div></li>
+            <li><div class="head"><span class="num">11</span><span class="letters">GAME</span><span class="name">Game Shows</span></div><div class="shows">Match Game, Card Sharks, What's My Line?, Game Show Network, and The Chase</div></li>
             <li><div class="head"><span class="num">12</span><span class="letters">MTG</span><span class="name">Magic: The Gathering</span></div><div class="shows">Game Knights, Extra Turns, Budget Magic, Tolarian Community College, Rhystic Studies, and Spice8Rack</div></li>
             <li><div class="head"><span class="num">13</span><span class="letters">SPRT</span><span class="name">Classic Sports</span></div><div class="shows">Classic baseball and basketball games, from MLB and the NBA</div></li>
+            <li><div class="head"><span class="num">14</span><span class="letters">SPCE</span><span class="name">Space</span></div><div class="shows">StarTalk, Scott Manley, Everyday Astronaut, Cool Worlds, NASA films and ScienceCasts, Planetary Radio, and NASA&#39;s Curious Universe</div></li>
           </ul>
-          <p class="soft" style="margin-top: 12px">Each show comes from its makers' own official channel or playlist. Evenglade TV isn't affiliated with any of them.</p>
+          <p class="soft" style="margin-top: 12px">Each show comes from its makers' own official channel, playlist, or podcast, apart from Space's public-domain NASA films, which come from the Internet Archive. Evenglade TV isn't affiliated with any of them.</p>
         </details>
       </div>
     </div>
@@ -530,7 +531,8 @@
       [2, 'ART', 'The Joy of Painting'], [3, 'NATR', 'Nature Shows'], [4, 'SCI', 'Science'],
       [5, 'KIDS', 'Kids Shows'], [6, 'CLSC', 'Classics'], [7, 'COOK', 'Cooking'], [8, 'TRVL', 'Travel'],
       [9, 'LIVE', 'Live Music'], [10, 'HOME', 'Home & Garden'], [11, 'GAME', 'Game Shows'],
-      [12, 'MTG', 'Magic: The Gathering'], [13, 'SPRT', 'Classic Sports']
+      [12, 'MTG', 'Magic: The Gathering'], [13, 'SPRT', 'Classic Sports'],
+      [14, 'SPCE', 'Space']
     ];
     var set = document.getElementById('tv-set');
     if (!set) return;
