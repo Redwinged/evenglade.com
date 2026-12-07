@@ -5,8 +5,6 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Evenglade Links | A web browser, without the browsing, for Android</title>
 <meta name="description" content="Evenglade Links is a simple link viewer for Android. Tap a link, and it opens just that page, with no address bar, search, tabs, or history to pull you further in.">
-<!-- Kept out of search until Evenglade Links is in the Play Store. At launch, remove this line (and the one on links/privacy.html) and add both pages to the sitemap in build.py. -->
-<meta name="robots" content="noindex">
 <meta name="theme-color" content="#8A9C80">
 <link rel="icon" href="/links/icon.svg" type="image/svg+xml">
 <link rel="icon" href="/favicon.ico" sizes="48x48">
@@ -15,13 +13,13 @@
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://evenglade.com/links/">
 <meta property="og:title" content="Evenglade Links: a web browser, without the browsing">
-<meta property="og:description" content="Open the pages you need, and leave the rest of the web behind. A companion to Evenglade, the calm home screen for Android. Closed testing soon.">
+<meta property="og:description" content="Open the pages you need, and leave the rest of the web behind. A companion to Evenglade, the calm home screen for Android. Now in testing on Google Play.">
 <meta property="og:site_name" content="Evenglade">
 <meta property="og:locale" content="en_US">
 <meta property="og:image" content="https://evenglade.com/links/og.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Evenglade Links' mark, a link inside Evenglade's ring, above “Evenglade Links: a web browser, without the browsing. Coming soon to Android.”">
+<meta property="og:image:alt" content="Evenglade Links' mark, a link inside Evenglade's ring, above “Evenglade Links: a web browser, without the browsing. Now in testing on Google Play.”">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -53,8 +51,6 @@
 
   .ready .address { margin-top: 4px; }
   .ready .go { margin-top: 8px; }
-  .ready-head { display: flex; align-items: center; gap: 14px; }
-  .ready-head img { width: 48px; height: 48px; border-radius: 50%; flex: none; }
 
   @media (max-width: 560px) {
     .points { grid-template-columns: minmax(0, 1fr); gap: 22px; margin-top: 44px; }
@@ -93,7 +89,7 @@
 <header class="hero">
   <div class="wrap">
     <div>
-      <p class="mono status">Evenglade Links <span>//</span> Coming soon</p>
+      <p class="mono status">Evenglade Links <span>//</span> Now in testing</p>
       <div class="lockup"><img src="icon.svg" width="72" height="72" alt=""><span>Evenglade Links</span></div>
       <h1>A web browser, without the browsing.</h1>
       <p class="tagline">Open the pages you need, and leave the rest of the web behind.</p>
@@ -102,10 +98,10 @@
         <a href="#what"><span class="num">01</span> <span class="slash">/</span> <span class="name">What it does</span></a>
         <a href="#evenglade"><span class="num">02</span> <span class="slash">/</span> <span class="name">With Evenglade</span></a>
         <a href="#never"><span class="num">03</span> <span class="slash">/</span> <span class="name">What it never does</span></a>
-        <a href="#ready"><span class="num">04</span> <span class="slash">/</span> <span class="name">When it's ready</span></a>
+        <a href="#get"><span class="num">04</span> <span class="slash">/</span> <span class="name">Get Evenglade Links</span></a>
       </nav>
       <div class="rule" aria-hidden="true"><svg><use href="#links-mark"/></svg></div>
-      <p class="soon"><a class="cta" href="#ready">Ask to try it</a> <span>Closed testing starts soon. From the makers of <a href="/">Evenglade</a>.</span></p>
+      <p class="soon"><a class="cta" href="#get">Get it on Google Play</a> <span>Now in testing, and you're welcome to join. From the makers of <a href="/">Evenglade</a>.</span></p>
     </div>
     <div class="phone">
       <img src="page.png" width="420" height="933" alt="A made-up school's page open in Evenglade Links: a bar at the top with the app's icon, the site's name, maplegrove.example, a menu, and a close button, then the school's news about a field trip to the glade. There's no address bar.">
@@ -248,19 +244,25 @@
     </div>
   </section>
 
-  <section id="ready" class="ready">
+  <section id="get" class="ready">
     <div class="wrap">
       <div class="prose">
-        <p class="mono soft">When it's ready</p>
-        <div class="ready-head"><img src="icon.svg" width="72" height="72" alt=""><h2>Closed testing, soon.</h2></div>
-        <p>Evenglade Links is almost ready for its first testers, in a closed test on Google Play. If you'd like to try it, write from the Google account on your Android phone, or tell us which one it is, and we'll add you when testing opens. We'll use your address for nothing else.</p>
-        <p class="go"><a class="cta" href="mailto:hello@evenglade.com?subject=Evenglade%20Links&amp;body=I%27d%20like%20to%20try%20Evenglade%20Links%20when%20testing%20opens.">Email us to try it</a></p>
-        <p class="soft">Or write from any email app:</p>
+        <p class="mono soft">Get Evenglade Links</p>
+        <div class="app-head"><img src="icon.svg" width="72" height="72" alt=""><h2>Get it on Google Play.</h2></div>
+        <p>Evenglade Links is in testing on Google Play, and you're welcome to join the small group trying it before it opens to everyone. Use the Google account that's on your Android phone for each step. If the accounts differ, Google Play won't know you're a tester.</p>
+        <ol class="steps">
+          <li><span><b>Join the testers group.</b> <a href="https://groups.google.com/g/evenglade-testers">Join the Evenglade testers group</a>, the same one for Evenglade and Evenglade Links. If you're already testing Evenglade, you're in, so go on to the next step. Only we post there, and only when there's something new to try.</span></li>
+          <li><span><b>Become a tester.</b> Open <a href="https://play.google.com/apps/testing/com.evenglade.links">Evenglade Links' testing page</a> and tap Become a tester.</span></li>
+          <li><span><b>Install Evenglade Links.</b> <a href="https://play.google.com/store/apps/details?id=com.evenglade.links">Get it from Google Play</a>. If it doesn't show yet, give it a few minutes. Updates arrive just like any other app's.</span></li>
+          <li><span><b>Tell us how it's going.</b> On Evenglade Links' page in the Play Store, scroll down to “Private feedback to developer” and send us a note. It's not a public review, so only we see what you write.</span></li>
+        </ol>
+        <p class="soft">If you can, keep Evenglade Links for two weeks or more. Google asks for a steady group of testers over 14 days before an app can open to everyone, so each day you keep it helps.</p>
+        <p class="soft">You can also send us feedback or questions by emailing us.</p>
         <div class="address">
-          <a id="email" href="mailto:hello@evenglade.com?subject=Evenglade%20Links">hello@evenglade.com</a>
+          <a id="email" href="mailto:feedback@evenglade.com?subject=Evenglade%20Links">feedback@evenglade.com</a>
           <button type="button" data-copy="email">Copy address</button>
         </div>
-        <p class="soft">Meanwhile, <a href="/#early">Evenglade</a>, our calm home screen for Android, is in testing now, and you're welcome to join.</p>
+        <p class="soft"><a href="/#early">Evenglade</a>, our calm home screen for Android, is in testing too, through the same group.</p>
       </div>
     </div>
   </section>
