@@ -40,6 +40,17 @@
   .phone img, .phone video { background: #12160F; }
   .phone video { display: block; width: 100%; height: 100%; object-fit: contain; }
 
+  /* The loop at the top: it plays on its own, muted, with a small button to pause it. Asked for less motion,
+     the phone shows the school's page, still, and the button can play it. */
+  .film-loop { position: relative; }
+  .film-toggle { position: absolute; right: 10px; bottom: 10px; width: 40px; height: 40px; border-radius: 50%; border: 0; padding: 0;
+    display: grid; place-items: center; background: rgba(18, 22, 15, 0.62); color: #F3F1E7; cursor: pointer; }
+  .film-toggle[hidden] { display: none; }
+  .film-toggle svg { width: 20px; height: 20px; fill: currentColor; }
+  .film-toggle:focus-visible { outline: 2px solid #F3F1E7; outline-offset: 2px; }
+  .film-toggle .when-paused, .film-toggle.paused .when-playing { display: none; }
+  .film-toggle.paused .when-paused { display: block; }
+
   /* How it fits with Evenglade, in a few short pieces, as on Evenglade TV's page. */
   .points { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 28px 48px; margin-top: 56px; max-width: 920px; }
   .points > div { display: grid; gap: 8px; align-content: start; }
@@ -105,8 +116,14 @@
       <div class="rule" aria-hidden="true"><svg><use href="#links-mark"/></svg></div>
       <p class="soon"><a class="cta" href="#get">Get it on Google Play</a> <span>Now in testing, and you're welcome to join. From the makers of <a href="/">Evenglade</a>.</span></p>
     </div>
-    <div class="phone">
-      <img src="page.png" width="420" height="933" alt="A made-up school's page open in Evenglade Links: a bar at the top with the app's icon, the site's name, maplegrove.example, a menu, and a close button, then the school's news about a field trip to the glade. There's no address bar.">
+    <div class="phone film-loop">
+      <video id="hero-film" muted loop playsinline preload="auto" width="720" height="1600" poster="page.png" aria-label="Evenglade Links at work: an email from a made-up school, Maple Grove Elementary, and its link, Field trip to the glade, which opens the school's page in Evenglade Links. Tapping Follow us on Chatterbox Social starts a pause, A moment before chatterbox.example, with a countdown. Stay here goes back to the school's page, and Back goes back to the email.">
+        <source src="hero.mp4" type="video/mp4">
+      </video>
+      <button class="film-toggle" type="button" aria-controls="hero-film" aria-label="Pause the video" hidden>
+        <svg class="when-playing" viewBox="0 0 24 24" aria-hidden="true"><rect x="7" y="6" width="3.2" height="12" rx="1"/><rect x="13.8" y="6" width="3.2" height="12" rx="1"/></svg>
+        <svg class="when-paused" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.5 6.2v11.6a.8.8 0 0 0 1.2.7l9-5.8a.8.8 0 0 0 0-1.4l-9-5.8a.8.8 0 0 0-1.2.7z"/></svg>
+      </button>
     </div>
   </div>
 </header>
@@ -201,10 +218,7 @@
 
         <div class="stop">
           <div class="phone">
-            <video controls playsinline muted preload="metadata" width="720" height="1600" poster="page.png" aria-label="From an email to the pause: tapping the field trip link in an email from a made-up school, the school's page opening in Evenglade Links, then tapping Follow us on Chatterbox Social and the pause before chatterbox.example counting down.">
-              <source src="pause.mp4" type="video/mp4">
-              <a href="pause.mp4">Watch the video (MP4, 15 seconds)</a>
-            </video>
+            <img src="settings.png" width="420" height="933" loading="lazy" alt="Settings in Evenglade Links on its own, in its sage look: under New sites, five choices, Always open, Pause beyond the first site, which is checked, Set aside beyond the first site, Pause on every new site, and Only Welcome sites open. Welcome sites always open right away. Set-aside sites always wait, set aside.">
           </div>
           <div class="text">
             <h3>On its own, the same calm</h3>
@@ -300,6 +314,29 @@
 </footer>
 
 <script>
+  // The loop at the top plays on its own, from the email, unless the visitor asked for less motion; then
+  // it stays on the school's page until they press play. Without script, the school's page shows, still.
+  (function () {
+    var film = document.getElementById('hero-film');
+    var toggle = document.querySelector('.film-toggle');
+    if (!film || !toggle) return;
+    var show = function (playing) {
+      toggle.classList.toggle('paused', !playing);
+      toggle.setAttribute('aria-label', playing ? 'Pause the video' : 'Play the video');
+    };
+    var play = function () {
+      film.poster = 'hero.png';
+      var started = film.play();
+      if (started && started.catch) started.catch(function () { show(false); });
+    };
+    film.addEventListener('play', function () { show(true); });
+    film.addEventListener('pause', function () { show(false); });
+    toggle.addEventListener('click', function () { if (film.paused) play(); else film.pause(); });
+    toggle.hidden = false;
+    show(false);
+    if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) play();
+  })();
+
   // Copy address, as on the home page.
   document.querySelectorAll('button[data-copy]').forEach(function (button) {
     button.addEventListener('click', function () {
