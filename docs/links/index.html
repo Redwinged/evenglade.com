@@ -40,8 +40,9 @@
   .phone img, .phone video { background: #12160F; }
   .phone video { display: block; width: 100%; height: 100%; object-fit: contain; }
 
-  /* The loop at the top: it plays on its own, muted, with a small button to pause it. Asked for less motion,
-     the phone shows the school's page, still, and the button can play it. */
+  /* The loop at the top: it plays on its own, muted, in the visitor's light or dark look, with a small
+     button to pause it. Asked for less motion, the phone shows the school's page, still, and the button
+     can play it. */
   .film-loop { position: relative; }
   .film-toggle { position: absolute; right: 10px; bottom: 10px; width: 40px; height: 40px; border-radius: 50%; border: 0; padding: 0;
     display: grid; place-items: center; background: rgba(18, 22, 15, 0.62); color: #F3F1E7; cursor: pointer; }
@@ -140,7 +141,8 @@
       <div class="tour">
         <div class="stop">
           <div class="phone">
-            <img src="email.png" width="420" height="933" loading="lazy" alt="An email from a made-up school, Maple Grove Elementary: Field trip Friday: read about the glade before we go, with a link, Field trip to the glade.">
+            <img class="when-light" src="email.png" width="420" height="933" loading="lazy" alt="An email from a made-up school, Maple Grove Elementary: Field trip Friday: read about the glade before we go, with a link, Field trip to the glade.">
+            <img class="when-dark" src="email-dark.png" width="420" height="933" loading="lazy" alt="An email from a made-up school, Maple Grove Elementary: Field trip Friday: read about the glade before we go, with a link, Field trip to the glade.">
           </div>
           <div class="text">
             <h3>Tap a link, see the page</h3>
@@ -151,7 +153,8 @@
 
         <div class="stop">
           <div class="phone">
-            <img src="pause.png" width="420" height="933" loading="lazy" alt="Evenglade Links' own pause: A moment before chatterbox.example. This link goes to a different site than the one you opened. Take a breath, a countdown in a ring, and Stay here.">
+            <img class="when-light" src="pause.png" width="420" height="933" loading="lazy" alt="Evenglade Links' own pause: A moment before chatterbox.example. This link goes to a different site than the one you opened. Take a breath, a countdown in a ring, and Stay here.">
+            <img class="when-dark" src="pause-dark.png" width="420" height="933" loading="lazy" alt="Evenglade Links' own pause: A moment before chatterbox.example. This link goes to a different site than the one you opened. Take a breath, a countdown in a ring, and Stay here.">
           </div>
           <div class="text">
             <h3>A moment before a different site</h3>
@@ -161,7 +164,8 @@
 
         <div class="stop">
           <div class="phone">
-            <img src="welcome.png" width="420" height="933" loading="lazy" alt="Evenglade Links' welcome screen, with its icon: A web browser, without the browsing. Tap a link in an email or a message, and just that page opens. Links to other sites open, pause, or wait, as you choose in Settings. Then a check mark: Evenglade Links is your default browser. Below, Settings.">
+            <img class="when-light" src="welcome.png" width="420" height="933" loading="lazy" alt="Evenglade Links' welcome screen, with its icon: A web browser, without the browsing. Tap a link in an email or a message, and just that page opens. Links to other sites open, pause, or wait, as you choose in Settings. Then a check mark: Evenglade Links is your default browser. Below, Settings.">
+            <img class="when-dark" src="welcome-dark.png" width="420" height="933" loading="lazy" alt="Evenglade Links' welcome screen, with its icon: A web browser, without the browsing. Tap a link in an email or a message, and just that page opens. Links to other sites open, pause, or wait, as you choose in Settings. Then a check mark: Evenglade Links is your default browser. Below, Settings.">
           </div>
           <div class="text">
             <h3>One step to set it up</h3>
@@ -184,7 +188,8 @@
       <div class="tour">
         <div class="stop">
           <div class="phone">
-            <img src="your-sites.png" width="420" height="933" loading="lazy" alt="Your sites, in Evenglade's Settings, in its sage look: under New sites, five choices, Always open, Pause beyond the first site, Set aside beyond the first site, Pause on every new site, and Only Welcome sites open, which is checked. Welcome sites always open right away. Add a site.">
+            <img class="when-light" src="your-sites.png" width="420" height="933" loading="lazy" alt="Your sites, in Evenglade's Settings, in its sage look: under New sites, five choices, Always open, Pause beyond the first site, Set aside beyond the first site, Pause on every new site, and Only Welcome sites open, which is checked. Welcome sites always open right away. Add a site.">
+            <img class="when-dark" src="your-sites-dark.png" width="420" height="933" loading="lazy" alt="Your sites, in Evenglade's Settings, in its sage look: under New sites, five choices, Always open, Pause beyond the first site, Set aside beyond the first site, Pause on every new site, and Only Welcome sites open, which is checked. Welcome sites always open right away. Add a site.">
           </div>
           <div class="text">
             <h3>Your sites</h3>
@@ -196,7 +201,8 @@
 
         <div class="stop">
           <div class="phone">
-            <img src="site-aside.png" width="420" height="933" loading="lazy" alt="Evenglade's cover over a set-aside site: chatterbox.example is set aside. It's set aside, to keep your attention your own. It's here whenever you choose to bring it back. Go back, and Bring it back.">
+            <img class="when-light" src="site-aside.png" width="420" height="933" loading="lazy" alt="Evenglade's cover over a set-aside site: chatterbox.example is set aside. It's set aside, to keep your attention your own. It's here whenever you choose to bring it back. Go back, and Bring it back.">
+            <img class="when-dark" src="site-aside-dark.png" width="420" height="933" loading="lazy" alt="Evenglade's cover over a set-aside site: chatterbox.example is set aside. It's set aside, to keep your attention your own. It's here whenever you choose to bring it back. Go back, and Bring it back.">
           </div>
           <div class="text">
             <h3>A set-aside site waits</h3>
@@ -207,7 +213,8 @@
 
         <div class="stop">
           <div class="phone">
-            <img src="evenglade-pause.png" width="420" height="933" loading="lazy" alt="Evenglade's pause before a site, in Evenglade's sage look: A moment before chatterbox.example. This link takes you to another site. A countdown in a ring, Take a breath, Don't open, and Always welcome this site.">
+            <img class="when-light" src="evenglade-pause.png" width="420" height="933" loading="lazy" alt="Evenglade's pause before a site, in Evenglade's sage look: A moment before chatterbox.example. This link takes you to another site. A countdown in a ring, Take a breath, Don't open, and Always welcome this site.">
+            <img class="when-dark" src="evenglade-pause-dark.png" width="420" height="933" loading="lazy" alt="Evenglade's pause before a site, in Evenglade's sage look: A moment before chatterbox.example. This link takes you to another site. A countdown in a ring, Take a breath, Don't open, and Always welcome this site.">
           </div>
           <div class="text">
             <h3>Or a pause, if you'd rather</h3>
@@ -218,7 +225,8 @@
 
         <div class="stop">
           <div class="phone">
-            <img src="settings.png" width="420" height="933" loading="lazy" alt="Settings in Evenglade Links on its own, in its sage look: under New sites, five choices, Always open, Pause beyond the first site, which is checked, Set aside beyond the first site, Pause on every new site, and Only Welcome sites open. Welcome sites always open right away. Set-aside sites always wait, set aside.">
+            <img class="when-light" src="settings.png" width="420" height="933" loading="lazy" alt="Settings in Evenglade Links on its own, in its sage look: under New sites, five choices, Always open, Pause beyond the first site, which is checked, Set aside beyond the first site, Pause on every new site, and Only Welcome sites open. Welcome sites always open right away. Set-aside sites always wait, set aside.">
+            <img class="when-dark" src="settings-dark.png" width="420" height="933" loading="lazy" alt="Settings in Evenglade Links on its own, in its sage look: under New sites, five choices, Always open, Pause beyond the first site, which is checked, Set aside beyond the first site, Pause on every new site, and Only Welcome sites open. Welcome sites always open right away. Set-aside sites always wait, set aside.">
           </div>
           <div class="text">
             <h3>On its own, the same calm</h3>
@@ -315,25 +323,42 @@
 
 <script>
   // The loop at the top plays on its own, from the email, unless the visitor asked for less motion; then
-  // it stays on the school's page until they press play. Without script, the school's page shows, still.
+  // it stays on the school's page until they press play. It's in the app's light or dark look, as the
+  // visitor's own is, and changes with it. Without script, the school's page shows, still, in light.
   (function () {
     var film = document.getElementById('hero-film');
     var toggle = document.querySelector('.film-toggle');
     if (!film || !toggle) return;
+    var dark = window.matchMedia('(prefers-color-scheme: dark)');
+    var started = false, shown = null;
+    var look = function () { return dark.matches ? '-dark' : ''; };
     var show = function (playing) {
       toggle.classList.toggle('paused', !playing);
       toggle.setAttribute('aria-label', playing ? 'Pause the video' : 'Play the video');
     };
+    var load = function () {
+      var time = film.currentTime, playing = !film.paused;
+      shown = look();
+      film.poster = (started ? 'hero' : 'page') + look() + '.png';
+      film.src = 'hero' + look() + '.mp4';
+      if (time) film.currentTime = time;
+      if (playing) play();
+    };
     var play = function () {
-      film.poster = 'hero.png';
-      var started = film.play();
-      if (started && started.catch) started.catch(function () { show(false); });
+      started = true;
+      film.poster = 'hero' + look() + '.png';
+      var going = film.play();
+      if (going && going.catch) going.catch(function () { show(false); });
     };
     film.addEventListener('play', function () { show(true); });
     film.addEventListener('pause', function () { show(false); });
     toggle.addEventListener('click', function () { if (film.paused) play(); else film.pause(); });
+    if (dark.addEventListener) dark.addEventListener('change', load);
+    // Some browsers don't say when the look changes, so the loop checks as it plays.
+    film.addEventListener('timeupdate', function () { if (look() !== shown) load(); });
     toggle.hidden = false;
     show(false);
+    load();
     if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) play();
   })();
 
