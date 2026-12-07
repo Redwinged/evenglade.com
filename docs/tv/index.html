@@ -15,14 +15,14 @@
 <link rel="canonical" href="https://evenglade.com/tv/">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://evenglade.com/tv/">
-<meta property="og:title" content="Evenglade TV: your own channels, on the air all day">
-<meta property="og:description" content="A retro TV set for your Android phone. Power On, and join whatever's on now. Coming soon.">
+<meta property="og:title" content="Evenglade TV: TV, the way it used to be">
+<meta property="og:description" content="A retro TV set for your Android phone. Turn today's endless videos into channels on a schedule and bring back that Saturday morning feeling. Coming soon.">
 <meta property="og:site_name" content="Evenglade">
 <meta property="og:locale" content="en_US">
 <meta property="og:image" content="https://evenglade.com/tv/og.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Evenglade TV's mark, a small TV set in a ring, above “Evenglade TV: your own channels, on the air all day. Coming soon to Android.”">
+<meta property="og:image:alt" content="Evenglade TV's mark, a small TV set in a ring, above “Evenglade TV: TV, the way it used to be. Coming soon to Android.”">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -45,6 +45,13 @@
   .hero.room { background: var(--room); color: var(--glow); border-bottom: 1px solid var(--rule); }
   .hero.room .status, .hero.room .status span, .hero.room .slash { color: var(--dim); }
   .hero.room .lede { color: var(--glow); }
+  .hero .tagline { text-wrap: balance; }
+  /* Evenglade // TV, with Evenglade leading home, then the name beside the app's icon, as on the Links page. */
+  .hero .status a { color: inherit; text-underline-offset: 3px; text-decoration-thickness: 1px; }
+  .hero .brand { display: flex; align-items: center; gap: 16px; margin-top: 28px; }
+  .hero .brand img { width: 64px; height: 64px; flex: none; border-radius: 50%; box-shadow: 0 6px 18px -6px rgba(0, 0, 0, 0.6); }
+  .hero .brand span { font-size: clamp(22px, 2.6vw, 28px); font-weight: 500; line-height: 1.2; }
+  .hero .brand + h1 { margin-top: 22px; }
   .hero.room .rule::before { background: var(--dim); opacity: 0.6; }
   .hero.room .rule svg { color: var(--dim); }
   .hero.room .soon .cta { background: var(--glow); color: var(--room); }
@@ -126,7 +133,6 @@
   .watch .mono { color: var(--dim); }
   .watch h2 { margin: 0; }
   .watch video { display: block; width: 100%; max-width: 432px; height: auto; aspect-ratio: 4 / 5; border-radius: 20px; background: var(--room); }
-  .watch .note { max-width: 46ch; color: var(--dim); font-size: 15px; margin: 0; }
   .watch details { max-width: 52ch; text-align: left; color: var(--glow); }
   .watch summary { cursor: pointer; width: fit-content; margin: 0 auto; color: var(--power); }
   .watch details ol { margin: 14px 0 0; padding-left: 1.4em; display: grid; gap: 6px; color: var(--dim); }
@@ -191,6 +197,7 @@
   @media (max-width: 560px) {
     .points { grid-template-columns: minmax(0, 1fr); gap: 22px; }
     .rooms { gap: 16px; }
+    .hero .brand img { width: 56px; height: 56px; }
     .guide-box { padding: 14px 12px 16px; }
     .grid-inner { width: 150%; }
     .times span:last-child { display: none; }
@@ -218,10 +225,11 @@
 <header class="hero room">
   <div class="wrap">
     <div>
-      <p class="mono status">Evenglade TV <span>//</span> Coming soon</p>
-      <h1>Your own channels, on the air all day.</h1>
-      <p class="tagline">Power On, and join whatever's on now.</p>
-      <p class="lede">Evenglade TV is a retro TV set for your Android phone. Each numbered channel airs shows from YouTube, the Internet Archive, and podcasts, on a schedule that runs with the clock. There's nothing to scroll, no episode to pick, and nothing to catch up on.</p>
+      <p class="mono status"><a href="/">Evenglade</a> <span>//</span> TV</p>
+      <div class="brand"><img src="icon.svg" width="72" height="72" alt=""><span>Evenglade TV</span></div>
+      <h1>TV, the way it used to be.</h1>
+      <p class="tagline">Turn today's endless videos into channels on a schedule and bring back that Saturday morning feeling.</p>
+      <p class="lede">Evenglade TV is a retro TV set for your Android phone. Each channel airs shows from YouTube, the Internet Archive, and podcasts on a schedule. Start with the channels it comes with, build your own, and share them with friends.</p>
       <nav class="list" aria-label="On this page">
         <a href="#on-the-air"><span class="num">01</span> <span class="slash">/</span> <span class="name">On the air</span></a>
         <a href="#channels"><span class="num">02</span> <span class="slash">/</span> <span class="name">Your channels</span></a>
@@ -281,11 +289,10 @@
     <div class="wrap">
       <p class="mono">A minute on the air</p>
       <h2>See it on the air.</h2>
-      <video controls playsinline preload="none" width="864" height="1080" poster="promo-poster.jpg" aria-describedby="watch-note">
+      <video controls playsinline preload="none" width="864" height="1080" poster="promo-poster.jpg">
         <source src="promo.mp4" type="video/mp4">
         <a href="promo.mp4">Watch the video (MP4, 66 seconds)</a>
       </video>
-      <p class="note" id="watch-note">66 seconds, with no sound, recorded from the app on a test phone. Every picture in it is a public-domain film from the Internet Archive.</p>
       <details>
         <summary>What the video shows</summary>
         <ol>
