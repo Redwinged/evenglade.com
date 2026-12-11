@@ -28,7 +28,7 @@
   <div class="wrap">
     <a class="mono" href="/tv/">Evenglade TV <span aria-hidden="true">//</span> Retro live TV</a>
     <h1>Privacy and terms</h1>
-    <p>Effective December 4, 2026</p>
+    <p>Effective December 11, 2026</p>
   </div>
 </header>
 
@@ -37,7 +37,7 @@
     <div class="prose">
       <div class="summary prose">
         <h2 style="margin-top: 0;">In short</h2>
-        <p>Evenglade TV collects no data about you. There's no account, no ads of its own, no analytics, and no crash reporting of its own. Your channels stay on your phone. To find and play shows, the app asks YouTube, the Internet Archive, and podcast publishers for them, and those services see the requests, as they would from a browser.</p>
+        <p>Evenglade TV collects no data about you. There's no account, no ads of its own, no analytics, and no crash reporting of its own. Your channels stay on your phone. To find and play shows, the app asks Evenglade TV's own show cache, YouTube, the Internet Archive, and podcast publishers for them, and those services see the requests, as they would from a browser. The show cache learns which YouTube shows to look up, but not who asked, and keeps no record of requests.</p>
         <p>Evenglade TV uses YouTube API Services. Shows from YouTube play in the YouTube player, and by using Evenglade TV you agree to the <a href="https://www.youtube.com/t/terms">YouTube Terms of Service</a>. Google's handling of what its player and services collect is described in the <a href="https://policies.google.com/privacy">Google Privacy Policy</a>.</p>
       </div>
 
@@ -48,22 +48,25 @@
         <li><b>The episodes it has found:</b> titles, lengths, and dates of episodes, so the schedule and guide can be worked out on the phone. These are details about the shows, never the videos or audio themselves. Details from YouTube are looked up again from time to time, and any YouTube hasn't confirmed in 30 days are deleted. A channel's go when the channel does.</li>
         <li><b>Your settings:</b> the theme, whether the sound is muted, the channel you watched last, which of the set's own channels you've added, and whether changing your channels asks for your Evenglade key.</li>
       </ul>
-      <p>None of this is sent to us. If your phone backs up apps to your Google account, Android may include these in that backup, under your account. Uninstalling Evenglade TV removes all of it from the phone.</p>
+      <p>Your channels and settings are never sent to us. The one thing that reaches Evenglade TV's own server is which YouTube channels and playlists to look up (the show cache, below), with nothing that says who asked. If your phone backs up apps to your Google account, Android may include these in that backup, under your account. Uninstalling Evenglade TV removes all of it from the phone.</p>
 
       <h2>What the app asks for over the internet, and from whom</h2>
       <div class="table-wrap">
         <table>
           <thead><tr><th>Service</th><th>What's asked, and why</th></tr></thead>
           <tbody>
-            <tr><td>YouTube Data API (Google)</td><td>Looks up the YouTube channels and playlists you add, and the details of their episodes, using the app's own API key. Google sees which channels, playlists, and videos are asked about. You never sign in, and the app never sees your Google or YouTube account.</td></tr>
+            <tr><td>Evenglade TV's show cache (Google Cloud)</td><td>Looks up the YouTube channels and playlists on your channels, by their IDs, on a server Evenglade TV runs. It asks YouTube for their episodes once for everyone, and keeps those public show details, the same for everyone who adds a show, deleting any YouTube hasn't confirmed in 30 days. It keeps no record of requests: not your internet address, not your lineup, and not which shows you asked about.</td></tr>
+            <tr><td>YouTube Data API (Google)</td><td>Gives the show cache the details of YouTube channels, playlists, and episodes, using the cache's own API key. Google sees which shows the cache asks about, but not who added them. You never sign in, and the app never sees your Google or YouTube account.</td></tr>
+            <tr><td>Firebase App Check and Google Play Integrity (Google)</td><td>Check that requests to the show cache come from the real Evenglade TV, installed from Google Play. About once an hour while the app is in use, the phone asks Play Integrity for a verdict and sends it to Firebase, with the versions of Firebase's libraries the app has and the days it used them. The show cache sees only the resulting token.</td></tr>
             <tr><td>The YouTube player (Google)</td><td>Plays shows from YouTube, as the YouTube embedded player inside the app, always in YouTube's privacy-enhanced mode (youtube-nocookie.com). Like YouTube on the web, the player may still collect information about your device and what plays, may show YouTube ads, and may use cookies or similar technology, under the Google Privacy Policy.</td></tr>
             <tr><td>Internet Archive</td><td>Searches the Archive when you look for a show there, and streams the films you add, from archive.org.</td></tr>
             <tr><td>Apple's podcast search</td><td>Searches for podcasts by the words you type, when you look for one to add.</td></tr>
             <tr><td>Podcast publishers</td><td>Reads each podcast's feed, and streams its episodes, from wherever its publisher keeps them.</td></tr>
+            <tr><td>evenglade.com (hosted by GitHub)</td><td>Downloads the channel catalog when you open “Browse the channel catalog” under Add a channel. The catalog is one file, the same for everyone, so the request carries nothing about you or your channels.</td></tr>
           </tbody>
         </table>
       </div>
-      <p>Each of these services receives your phone's internet address with the request, as any website would, and handles it under its own privacy policy. Evenglade TV sends them nothing about you beyond what each request needs.</p>
+      <p>Each of these services receives your phone's internet address with the request, as any website would, and handles it under its own privacy policy; Evenglade TV's show cache keeps no record of it. Evenglade TV sends them nothing about you beyond what each request needs.</p>
 
       <h2>Sharing channels</h2>
       <p>When you share channels, they travel inside the link itself, in the part after the <code>#</code>. Browsers don't send that part to evenglade.com, so the website never sees which channels were shared. The link goes only where you send it.</p>
