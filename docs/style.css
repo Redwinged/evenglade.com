@@ -131,6 +131,10 @@ html:has(.player[open]) { overflow: hidden; }
 /* What stays: a sage band. */
 .keep { background: var(--sage); color: var(--on-sage); }
 .keep .soft { color: var(--on-sage); opacity: 0.85; }
+/* A tester's words, on the home page between What stays and Get Evenglade. */
+.said figure { margin: 0; }
+.said blockquote { margin: 0; font-size: clamp(22px, 2.8vw, 28px); line-height: 1.35; font-weight: 400; letter-spacing: -0.005em; text-wrap: pretty; }
+.said figcaption::before { content: "— "; }
 .keep ul { list-style: none; margin: 28px 0 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px 32px; max-width: 760px; }
 .keep li { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 12px; }
 .keep li .slash { color: var(--sage-ink); font-weight: 300; }
